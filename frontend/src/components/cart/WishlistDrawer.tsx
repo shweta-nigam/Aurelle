@@ -94,7 +94,7 @@ export default function WishlistDrawer() {
                       ✕
                     </button>
                   </div>
-                  <p className="mt-0.5 text-[11px]" style={{ color: "var(--text-muted)" }}>
+                  <p className="mt-0.5 text-[14px]" style={{ color: "var(--text-muted)" }}>
                     {item.metal} · {item.caratWeight}
                   </p>
                   <div className="mt-3 flex items-center justify-between">
@@ -108,7 +108,7 @@ export default function WishlistDrawer() {
                         setIsWishlistOpen(false);
                         setIsBagOpen(true);
                       }}
-                      className="rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-white cursor-pointer"
+                      className="rounded-full px-3.5 py-1.5 text-[14px] font-semibold text-white cursor-pointer"
                       style={{ background: "var(--accent-primary)" }}
                     >
                       Move to Bag

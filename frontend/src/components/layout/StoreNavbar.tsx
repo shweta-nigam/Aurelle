@@ -38,7 +38,7 @@ export default function StoreNavbar() {
     >
       {/* Top announcement ribbon */}
       <div
-        className="px-4 py-1.5 text-center text-[11px] font-medium tracking-[0.14em]"
+        className="px-4 py-1.5 text-center text-[14px] font-medium tracking-[0.14em]"
         style={{
           background: "linear-gradient(90deg, var(--accent-primary), var(--accent-primary-hover))",
           color: "#ffffff",
@@ -95,7 +95,7 @@ export default function StoreNavbar() {
               Aurelle
             </span>
             <span
-              className="block text-[9px] font-semibold uppercase tracking-[0.28em]"
+              className="block text-[12px] font-semibold uppercase tracking-[0.28em]"
               style={{ color: "var(--gold-text)" }}
             >
               Fine Jewellery
@@ -191,7 +191,7 @@ export default function StoreNavbar() {
                   title={`${meta.label} (${meta.subtitle})`}
                   aria-label={`Switch theme color to ${meta.label}`}
                   aria-pressed={active}
-                  className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[14px] font-semibold transition cursor-pointer"
                   style={{
                     background: active ? "var(--accent-soft-bg)" : "transparent",
                     color: active ? "var(--accent-text)" : "var(--text-muted)",
@@ -266,7 +266,7 @@ export default function StoreNavbar() {
             </svg>
             {wishlistIds.length > 0 && (
               <span
-                className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white"
+                className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[13px] font-bold text-white"
                 style={{ background: "var(--accent-primary)" }}
               >
                 {wishlistIds.length}
@@ -291,7 +291,7 @@ export default function StoreNavbar() {
             </svg>
             <span className="hidden sm:inline">Bag</span>
             <span
-              className="flex h-4 min-w-4 items-center justify-center rounded-full bg-white/25 px-1 text-[10px] font-bold"
+              className="flex h-4 min-w-4 items-center justify-center rounded-full bg-white/25 px-1 text-[13px] font-bold"
             >
               {cartCount}
             </span>

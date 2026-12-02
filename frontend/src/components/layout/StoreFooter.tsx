@@ -53,7 +53,7 @@ export default function StoreFooter() {
               <p className="font-display text-xl font-semibold" style={{ color: "var(--text-primary)" }}>
                 Aurelle Jewellery
               </p>
-              <p className="text-[10px] uppercase tracking-[0.22em]" style={{ color: "var(--gold-text)" }}>
+              <p className="text-[13px] uppercase tracking-[0.22em]" style={{ color: "var(--gold-text)" }}>
                 Maison de Joaillerie
               </p>
             </div>

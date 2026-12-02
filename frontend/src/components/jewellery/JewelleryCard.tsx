@@ -26,7 +26,7 @@ export default function JewelleryCard({ item }: JewelleryCardProps) {
       <div className="relative z-10 flex items-center justify-between px-4 pt-4">
         {item.badge ? (
           <span
-            className="rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]"
+            className="rounded-full px-2.5 py-1 text-[13px] font-semibold uppercase tracking-[0.14em]"
             style={{
               border: "1px solid var(--gold-border-strong)",
               background: "var(--gold-soft-bg)",
@@ -37,7 +37,7 @@ export default function JewelleryCard({ item }: JewelleryCardProps) {
           </span>
         ) : (
           <span
-            className="text-[10px] font-semibold uppercase tracking-[0.16em]"
+            className="text-[13px] font-semibold uppercase tracking-[0.16em]"
             style={{ color: "var(--text-muted)" }}
           >
             {item.collection}
@@ -85,7 +85,7 @@ export default function JewelleryCard({ item }: JewelleryCardProps) {
 
         {/* Gold corner flourish */}
         <span
-          className="absolute bottom-2.5 right-3 rounded-full px-2.5 py-0.5 text-[10px] font-medium backdrop-blur-sm"
+          className="absolute bottom-2.5 right-3 rounded-full px-2.5 py-0.5 text-[13px] font-medium backdrop-blur-sm"
           style={{
             border: "1px solid var(--gold-border)",
             background: "color-mix(in srgb, var(--bg-surface) 88%, transparent)",
@@ -96,7 +96,7 @@ export default function JewelleryCard({ item }: JewelleryCardProps) {
         </span>
 
         <span
-          className="absolute bottom-2.5 left-3 rounded-full px-2.5 py-0.5 text-[10px] font-semibold opacity-0 transition group-hover:opacity-100"
+          className="absolute bottom-2.5 left-3 rounded-full px-2.5 py-0.5 text-[13px] font-semibold opacity-0 transition group-hover:opacity-100"
           style={{
             background: "var(--accent-primary)",
             color: "#ffffff",
@@ -109,7 +109,7 @@ export default function JewelleryCard({ item }: JewelleryCardProps) {
       {/* Details */}
       <div className="flex flex-1 flex-col justify-between p-4 pt-4">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[11px]">
+          <div className="flex items-center justify-between gap-2 text-[14px]">
             <span className="font-semibold" style={{ color: "var(--accent-text)" }}>
               {item.metal}
             </span>
@@ -149,7 +149,7 @@ export default function JewelleryCard({ item }: JewelleryCardProps) {
                 </span>
               )}
             </div>
-            <span className="text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>
+            <span className="text-[14px] font-medium" style={{ color: "var(--text-muted)" }}>
               {item.category}
             </span>
           </div>

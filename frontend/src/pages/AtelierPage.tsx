@@ -182,7 +182,7 @@ export default function AtelierPage() {
                 <p className="font-display text-2xl font-bold sm:text-3xl" style={{ color: "var(--accent-text)" }}>
                   40+ hrs
                 </p>
-                <p className="mt-1 text-[11px]" style={{ color: "var(--text-muted)" }}>
+                <p className="mt-1 text-[14px]" style={{ color: "var(--text-muted)" }}>
                   Artisan Crafting
                 </p>
               </div>
@@ -190,7 +190,7 @@ export default function AtelierPage() {
                 <p className="font-display text-2xl font-bold sm:text-3xl" style={{ color: "var(--gold-text)" }}>
                   100%
                 </p>
-                <p className="mt-1 text-[11px]" style={{ color: "var(--text-muted)" }}>
+                <p className="mt-1 text-[14px]" style={{ color: "var(--text-muted)" }}>
                   BIS &amp; GIA Certified
                 </p>
               </div>
@@ -198,7 +198,7 @@ export default function AtelierPage() {
                 <p className="font-display text-2xl font-bold sm:text-3xl" style={{ color: "var(--text-primary)" }}>
                   Lifetime
                 </p>
-                <p className="mt-1 text-[11px]" style={{ color: "var(--text-muted)" }}>
+                <p className="mt-1 text-[14px]" style={{ color: "var(--text-muted)" }}>
                   Salon Care
                 </p>
               </div>
@@ -249,7 +249,7 @@ export default function AtelierPage() {
                       <h3 className="font-display text-xl font-semibold" style={{ color: "var(--text-primary)" }}>
                         {chapter.title}
                       </h3>
-                      <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                      <p className="text-[14px]" style={{ color: "var(--text-muted)" }}>
                         {chapter.duration}
                       </p>
                     </div>
@@ -271,7 +271,7 @@ export default function AtelierPage() {
             <div>
               <div className="flex items-center justify-between">
                 <span
-                  className="rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                  className="rounded-full px-3.5 py-1 text-[14px] font-semibold uppercase tracking-[0.18em]"
                   style={{
                     background: "var(--bg-surface)",
                     border: "1px solid var(--gold-border)",
@@ -389,7 +389,7 @@ export default function AtelierPage() {
                 className="h-44 w-44"
               />
               <span
-                className="mt-3 rounded-full px-3.5 py-1 text-[11px] font-bold tracking-wider"
+                className="mt-3 rounded-full px-3.5 py-1 text-[14px] font-bold tracking-wider"
                 style={{
                   background: "var(--gold-soft-bg)",
                   color: "var(--gold-text)",
@@ -412,7 +412,7 @@ export default function AtelierPage() {
               </p>
 
               <div className="mt-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--text-muted)" }}>
+                <p className="text-[14px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--text-muted)" }}>
                   Featured Pieces in {activeMetalMeta.metal}
                 </p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -461,14 +461,14 @@ export default function AtelierPage() {
                   className="h-6 w-6 rounded-full shadow-inner"
                   style={{ background: gem.color, border: "2px solid var(--gold-border-strong)" }}
                 />
-                <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--gold-text)" }}>
+                <span className="text-[13px] font-semibold uppercase tracking-wider" style={{ color: "var(--gold-text)" }}>
                   {gem.hardness}
                 </span>
               </div>
               <h3 className="font-display mt-4 text-xl font-semibold" style={{ color: "var(--text-primary)" }}>
                 {gem.name}
               </h3>
-              <p className="mt-1 text-[11px] font-medium" style={{ color: "var(--accent-text)" }}>
+              <p className="mt-1 text-[14px] font-medium" style={{ color: "var(--accent-text)" }}>
                 Origin: {gem.origin}
               </p>
               <p className="mt-3 text-xs leading-6" style={{ color: "var(--text-secondary)" }}>

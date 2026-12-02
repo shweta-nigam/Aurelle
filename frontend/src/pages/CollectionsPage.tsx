@@ -276,7 +276,7 @@ export default function CollectionsPage() {
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em]"
+            className="mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[14px] font-semibold tracking-[0.16em]"
             style={{
               border: "1px solid var(--gold-border)",
               background: "var(--bg-surface)",
@@ -329,7 +329,7 @@ export default function CollectionsPage() {
             <div
               className="gold-card-frame rounded-2xl px-3 py-3 sm:px-5"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--gold-text)" }}>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--gold-text)" }}>
                 Curated Vault
               </p>
               <p className="font-display mt-1 text-xl font-bold sm:text-2xl" style={{ color: "var(--text-primary)" }}>
@@ -337,7 +337,7 @@ export default function CollectionsPage() {
               </p>
             </div>
             <div className="gold-card-frame rounded-2xl px-3 py-3 sm:px-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--gold-text)" }}>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--gold-text)" }}>
                 Starting From
               </p>
               <p className="font-display mt-1 text-xl font-bold sm:text-2xl" style={{ color: "var(--text-primary)" }}>
@@ -345,7 +345,7 @@ export default function CollectionsPage() {
               </p>
             </div>
             <div className="gold-card-frame rounded-2xl px-3 py-3 sm:px-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--gold-text)" }}>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--gold-text)" }}>
                 Precious Metals
               </p>
               <p className="font-display mt-1 text-xl font-bold sm:text-2xl" style={{ color: "var(--text-primary)" }}>
@@ -358,7 +358,7 @@ export default function CollectionsPage() {
 
       {/* Sticky Category Sub-Navigation Bar */}
       <div
-        className="sticky top-[93px] z-30 backdrop-blur-xl"
+        className="sticky top-[102px] z-30 backdrop-blur-xl sm:top-[108px]"
         style={{
           borderBottom: "1px solid var(--gold-border)",
           background: "color-mix(in srgb, var(--bg-surface) 92%, transparent)",
@@ -393,7 +393,7 @@ export default function CollectionsPage() {
                   <span>{cat.glyph}</span>
                   <span>{cat.label}</span>
                   <span
-                    className="rounded-full px-1.5 py-0.5 text-[10px]"
+                    className="rounded-full px-1.5 py-0.5 text-[13px]"
                     style={{
                       background: isActive ? "rgba(255,255,255,0.22)" : "var(--gold-soft-bg)",
                       color: isActive ? "#ffffff" : "var(--gold-text)",
@@ -435,7 +435,7 @@ export default function CollectionsPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
-                className="rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer"
+                className="rounded-full px-3 py-1 text-[14px] font-semibold cursor-pointer"
                 style={{
                   background: viewMode === "grid" ? "var(--bg-surface)" : "transparent",
                   color: viewMode === "grid" ? "var(--accent-text)" : "var(--text-muted)",
@@ -446,7 +446,7 @@ export default function CollectionsPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("editorial")}
-                className="rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer"
+                className="rounded-full px-3 py-1 text-[14px] font-semibold cursor-pointer"
                 style={{
                   background: viewMode === "editorial" ? "var(--bg-surface)" : "transparent",
                   color: viewMode === "editorial" ? "var(--accent-text)" : "var(--text-muted)",
@@ -471,7 +471,7 @@ export default function CollectionsPage() {
             <div className="space-y-3 lg:col-span-4">
               <label
                 htmlFor="collections-search"
-                className="block text-[11px] font-semibold uppercase tracking-[0.16em]"
+                className="block text-[14px] font-semibold uppercase tracking-[0.16em]"
                 style={{ color: "var(--gold-text)" }}
               >
                 Search &amp; Signature Line
@@ -497,7 +497,7 @@ export default function CollectionsPage() {
                       key={line}
                       type="button"
                       onClick={() => setActiveCollectionLine(line)}
-                      className="rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer"
+                      className="rounded-full px-2.5 py-1 text-[14px] font-medium transition cursor-pointer"
                       style={{
                         background: active ? "var(--accent-soft-bg)" : "var(--bg-surface-2)",
                         color: active ? "var(--accent-text)" : "var(--text-secondary)",
@@ -516,7 +516,7 @@ export default function CollectionsPage() {
             {/* Material & Price Tier */}
             <div className="space-y-3 lg:col-span-4">
               <p
-                className="text-[11px] font-semibold uppercase tracking-[0.16em]"
+                className="text-[14px] font-semibold uppercase tracking-[0.16em]"
                 style={{ color: "var(--gold-text)" }}
               >
                 Precious Material &amp; INR Budget
@@ -529,7 +529,7 @@ export default function CollectionsPage() {
                       key={metal}
                       type="button"
                       onClick={() => setActiveMetal(metal)}
-                      className="rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer"
+                      className="rounded-full px-3 py-1 text-[14px] font-semibold transition cursor-pointer"
                       style={{
                         background: active ? "var(--gold-soft-bg)" : "var(--bg-surface-2)",
                         color: active ? "var(--gold-text)" : "var(--text-secondary)",
@@ -552,7 +552,7 @@ export default function CollectionsPage() {
                       key={range.id}
                       type="button"
                       onClick={() => setPriceRange(range.id)}
-                      className="rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer"
+                      className="rounded-full px-3 py-1 text-[14px] font-semibold transition cursor-pointer"
                       style={{
                         background: active ? "var(--accent-primary)" : "var(--bg-surface-2)",
                         color: active ? "#ffffff" : "var(--text-secondary)",
@@ -571,7 +571,7 @@ export default function CollectionsPage() {
             {/* Gemstone & Curation Badge */}
             <div className="space-y-3 lg:col-span-4">
               <p
-                className="text-[11px] font-semibold uppercase tracking-[0.16em]"
+                className="text-[14px] font-semibold uppercase tracking-[0.16em]"
                 style={{ color: "var(--gold-text)" }}
               >
                 Gemstone Palette &amp; Edition
@@ -584,7 +584,7 @@ export default function CollectionsPage() {
                       key={gem.id}
                       type="button"
                       onClick={() => setGemTone(gem.id)}
-                      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[14px] font-medium transition cursor-pointer"
                       style={{
                         background: active ? "var(--accent-soft-bg)" : "var(--bg-surface-2)",
                         color: active ? "var(--accent-text)" : "var(--text-secondary)",
@@ -614,7 +614,7 @@ export default function CollectionsPage() {
                       key={badge}
                       type="button"
                       onClick={() => setBadgeFilter(badge)}
-                      className="rounded-full px-2.5 py-1 text-[11px] font-medium transition cursor-pointer"
+                      className="rounded-full px-2.5 py-1 text-[14px] font-medium transition cursor-pointer"
                       style={{
                         background: active ? "var(--gold-soft-bg)" : "transparent",
                         color: active ? "var(--gold-text)" : "var(--text-muted)",
@@ -645,7 +645,7 @@ export default function CollectionsPage() {
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="rounded-full px-3 py-1 text-[11px] font-semibold transition hover:opacity-90 cursor-pointer"
+                  className="rounded-full px-3 py-1 text-[14px] font-semibold transition hover:opacity-90 cursor-pointer"
                   style={{
                     background: "var(--accent-soft-bg)",
                     color: "var(--accent-text)",
@@ -659,7 +659,7 @@ export default function CollectionsPage() {
 
             {/* One-click sort pills */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-semibold" style={{ color: "var(--text-muted)" }}>
+              <span className="text-[14px] font-semibold" style={{ color: "var(--text-muted)" }}>
                 Quick Sort:
               </span>
               {(
@@ -677,7 +677,7 @@ export default function CollectionsPage() {
                     key={pill.id}
                     type="button"
                     onClick={() => setSortBy(pill.id)}
-                    className="rounded-full px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer"
+                    className="rounded-full px-2.5 py-1 text-[14px] font-semibold transition cursor-pointer"
                     style={{
                       background: active ? "var(--accent-primary)" : "var(--bg-surface-2)",
                       color: active ? "#ffffff" : "var(--text-secondary)",
@@ -743,7 +743,7 @@ export default function CollectionsPage() {
                       />
                     </div>
                     <span
-                      className="absolute bottom-3 left-3 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                      className="absolute bottom-3 left-3 rounded-full px-2.5 py-0.5 text-[13px] font-semibold"
                       style={{
                         border: "1px solid var(--gold-border)",
                         background: "var(--bg-surface)",
@@ -758,7 +758,7 @@ export default function CollectionsPage() {
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className="text-[10px] font-semibold uppercase tracking-[0.18em]"
+                          className="text-[13px] font-semibold uppercase tracking-[0.18em]"
                           style={{ color: "var(--accent-text)" }}
                         >
                           {item.collection} · {item.category}
@@ -786,7 +786,7 @@ export default function CollectionsPage() {
                       <p className="mt-2.5 text-xs leading-6" style={{ color: "var(--text-secondary)" }}>
                         {item.description}
                       </p>
-                      <p className="mt-1.5 text-[11px] italic" style={{ color: "var(--text-muted)" }}>
+                      <p className="mt-1.5 text-[14px] italic" style={{ color: "var(--text-muted)" }}>
                         {item.craftNote}
                       </p>
                     </div>

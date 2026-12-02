@@ -32,7 +32,7 @@ export default function LuxuryHero() {
         {/* Left Editorial Column */}
         <div>
           <div
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[14px] font-semibold uppercase tracking-[0.18em]"
             style={{
               border: "1px solid var(--gold-border)",
               background: "var(--bg-surface)",
@@ -112,7 +112,7 @@ export default function LuxuryHero() {
               background: "var(--bg-surface)",
             }}
           >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--text-muted)" }}>
+            <span className="text-[14px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--text-muted)" }}>
               Atelier Palette:
             </span>
             {THEME_COLOR_ORDER.map((colorKey) => {
@@ -172,7 +172,7 @@ export default function LuxuryHero() {
               <div className="flex items-center justify-between">
                 <div>
                   <span
-                    className="text-[10px] font-semibold uppercase tracking-[0.22em]"
+                    className="text-[13px] font-semibold uppercase tracking-[0.22em]"
                     style={{ color: "var(--gold-text)" }}
                   >
                     Signature Spotlight
@@ -182,7 +182,7 @@ export default function LuxuryHero() {
                   </h2>
                 </div>
                 <span
-                  className="rounded-full px-3 py-1 text-[11px] font-semibold"
+                  className="rounded-full px-3 py-1 text-[14px] font-semibold"
                   style={{
                     border: "1px solid var(--gold-border)",
                     background: "var(--gold-soft-bg)",
@@ -211,7 +211,7 @@ export default function LuxuryHero() {
                   />
                 </div>
                 <span
-                  className="absolute bottom-3 left-3 rounded-full px-3 py-1 text-[10px] font-semibold"
+                  className="absolute bottom-3 left-3 rounded-full px-3 py-1 text-[13px] font-semibold"
                   style={{
                     background: "var(--bg-surface)",
                     border: "1px solid var(--gold-border)",
@@ -267,7 +267,7 @@ export default function LuxuryHero() {
             <div
               className="gold-card-frame absolute -bottom-4 -left-4 hidden rounded-2xl px-4 py-3 sm:block"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--gold-text)" }}>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--gold-text)" }}>
                 Certified Purity
               </p>
               <p className="font-display mt-0.5 text-lg font-semibold" style={{ color: "var(--text-primary)" }}>

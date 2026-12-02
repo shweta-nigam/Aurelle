@@ -55,7 +55,7 @@ function QuickViewContent({
           gemTone={item.gemTone}
           className="h-56 w-56"
         />
-        <div className="mt-4 flex flex-wrap justify-center gap-2 text-[11px]">
+        <div className="mt-4 flex flex-wrap justify-center gap-2 text-[14px]">
           <span
             className="rounded-full px-3 py-1 font-semibold"
             style={{
@@ -82,7 +82,7 @@ function QuickViewContent({
       {/* Right customization */}
       <div className="flex flex-col justify-between p-6 sm:p-8">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent-text)" }}>
+          <p className="text-[14px] font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent-text)" }}>
             {item.collection} · {item.category}
           </p>
           <h2 className="font-display mt-1 text-3xl font-semibold" style={{ color: "var(--text-primary)" }}>
@@ -105,7 +105,7 @@ function QuickViewContent({
           <p className="mt-3 text-xs leading-6" style={{ color: "var(--text-secondary)" }}>
             {item.description}
           </p>
-          <p className="mt-2 text-[11px] italic" style={{ color: "var(--text-muted)" }}>
+          <p className="mt-2 text-[14px] italic" style={{ color: "var(--text-muted)" }}>
             {item.craftNote}
           </p>
 

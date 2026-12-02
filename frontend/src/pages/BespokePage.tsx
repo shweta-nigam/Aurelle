@@ -171,7 +171,7 @@ export default function BespokePage() {
           {/* Left Configurator Controls */}
           <div className="gold-card-frame rounded-3xl p-6 sm:p-8">
             <p
-              className="text-[11px] font-semibold uppercase tracking-[0.2em]"
+              className="text-[14px] font-semibold uppercase tracking-[0.2em]"
               style={{ color: "var(--accent-text)" }}
             >
               Step 1 · Configure Your Vision
@@ -309,7 +309,7 @@ export default function BespokePage() {
                 className="h-32 w-32 shrink-0"
               />
               <div className="flex-1 text-center sm:text-left">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--gold-text)" }}>
+                <p className="text-[13px] font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--gold-text)" }}>
                   Estimated Commission Investment
                 </p>
                 <p className="font-display mt-1 text-2xl font-bold sm:text-3xl" style={{ color: "var(--text-primary)" }}>
@@ -326,7 +326,7 @@ export default function BespokePage() {
           <div className="gold-card-frame flex flex-col justify-between rounded-3xl p-6 sm:p-8">
             <div>
               <p
-                className="text-[11px] font-semibold uppercase tracking-[0.2em]"
+                className="text-[14px] font-semibold uppercase tracking-[0.2em]"
                 style={{ color: "var(--gold-text)" }}
               >
                 Step 2 · Reserve Your Consultation
@@ -491,7 +491,7 @@ export default function BespokePage() {
             </div>
 
             <div
-              className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-4 text-[11px]"
+              className="mt-6 flex flex-wrap items-center justify-between gap-2 pt-4 text-[14px]"
               style={{ borderTop: "1px solid var(--border-subtle)", color: "var(--text-muted)" }}
             >
               <span>✦ Complimentary CAD Render</span>

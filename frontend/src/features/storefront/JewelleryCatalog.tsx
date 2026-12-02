@@ -139,7 +139,7 @@ export default function JewelleryCatalog({ previewLimit }: { previewLimit?: numb
         {/* Metal Filter Row */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--text-muted)" }}>
+            <span className="text-[14px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--text-muted)" }}>
               Metal:
             </span>
             {METAL_FILTERS.map((metal) => {
@@ -149,7 +149,7 @@ export default function JewelleryCatalog({ previewLimit }: { previewLimit?: numb
                   key={metal}
                   type="button"
                   onClick={() => setActiveMetal(metal)}
-                  className="rounded-full px-3 py-1 text-[11px] font-medium transition cursor-pointer"
+                  className="rounded-full px-3 py-1 text-[14px] font-medium transition cursor-pointer"
                   style={{
                     background: active ? "var(--gold-soft-bg)" : "transparent",
                     color: active ? "var(--gold-text)" : "var(--text-secondary)",

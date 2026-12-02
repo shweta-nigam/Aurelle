@@ -178,13 +178,13 @@ export default function BoutiquePage() {
           <div className="gold-card-frame rounded-3xl p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <span
-                className="text-[10px] font-semibold uppercase tracking-[0.2em]"
+                className="text-[13px] font-semibold uppercase tracking-[0.2em]"
                 style={{ color: "var(--gold-text)" }}
               >
                 Salon Ensemble Preview
               </span>
               <span
-                className="rounded-full px-2.5 py-1 text-[10px] font-semibold"
+                className="rounded-full px-2.5 py-1 text-[13px] font-semibold"
                 style={{
                   background: "var(--accent-soft-bg)",
                   color: "var(--accent-text)",
@@ -219,7 +219,7 @@ export default function BoutiquePage() {
                   >
                     {piece.category}
                   </span>
-                  <span className="text-[11px] font-bold" style={{ color: "var(--gold-text)" }}>
+                  <span className="text-[14px] font-bold" style={{ color: "var(--gold-text)" }}>
                     {formatINR(piece.price)}
                   </span>
                 </button>
@@ -231,7 +231,7 @@ export default function BoutiquePage() {
               style={{ borderTop: "1px solid var(--border-subtle)" }}
             >
               <div>
-                <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                <p className="text-[14px]" style={{ color: "var(--text-muted)" }}>
                   Complete 3-Piece Ensemble
                 </p>
                 <div className="flex items-baseline gap-2">
@@ -358,7 +358,7 @@ export default function BoutiquePage() {
                   }}
                 >
                   <span
-                    className="rounded-full px-3 py-1 text-[11px] font-semibold"
+                    className="rounded-full px-3 py-1 text-[14px] font-semibold"
                     style={{
                       background: active ? "var(--accent-primary)" : "var(--gold-soft-bg)",
                       color: active ? "#ffffff" : "var(--gold-text)",

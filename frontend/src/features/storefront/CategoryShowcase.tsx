@@ -109,11 +109,11 @@ export default function CategoryShowcase() {
                 <h3 className="font-display mt-3 text-xl font-semibold" style={{ color: "var(--text-primary)" }}>
                   {entry.category}
                 </h3>
-                <p className="mt-0.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
+                <p className="mt-0.5 text-[14px]" style={{ color: "var(--text-secondary)" }}>
                   {entry.subtitle}
                 </p>
                 <span
-                  className="mt-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+                  className="mt-2.5 rounded-full px-2.5 py-0.5 text-[13px] font-semibold"
                   style={{
                     background: "var(--gold-soft-bg)",
                     color: "var(--gold-text)",

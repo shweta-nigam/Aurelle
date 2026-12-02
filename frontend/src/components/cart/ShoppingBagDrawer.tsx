@@ -218,11 +218,11 @@ export default function ShoppingBagDrawer() {
                         ✕
                       </button>
                     </div>
-                    <p className="mt-1 text-[11px]" style={{ color: "var(--text-muted)" }}>
+                    <p className="mt-1 text-[14px]" style={{ color: "var(--text-muted)" }}>
                       {entry.selectedMetal} · {entry.selectedSize}
                     </p>
                     {entry.engraving && (
-                      <p className="mt-0.5 text-[11px] italic" style={{ color: "var(--accent-text)" }}>
+                      <p className="mt-0.5 text-[14px] italic" style={{ color: "var(--accent-text)" }}>
                         Engraving: “{entry.engraving}”
                       </p>
                     )}
