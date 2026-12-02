@@ -1,0 +1,423 @@
+@import "tailwindcss";
+
+/* ============================================================
+   AURELLE JEWELLERY — THEME SYSTEM
+   ============================================================
+   Default mode  : Light Theme (data-theme="light")
+   3 Main Colors : Pink (default) | Purple | Blue (data-color)
+   Gold Accents  : Champagne & 18K Gold borders on item cards
+   ============================================================ */
+
+:root {
+  /* ─── Typography ─────────────────────────────────────────── */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* ─── Champagne & 18K Gold Palette (for item card borders) ─ */
+  --gold-100: #fef9e7;
+  --gold-200: #f6e3a8;
+  --gold-300: #e5c366;
+  --gold-400: #d4af37;
+  --gold-500: #b58c21;
+  --gold-600: #8f6b12;
+  --gold-border: rgba(212, 175, 55, 0.56);
+  --gold-border-strong: rgba(181, 140, 33, 0.92);
+  --gold-glow: rgba(212, 175, 55, 0.24);
+  --gold-soft-bg: rgba(212, 175, 55, 0.10);
+  --gold-text: #8c6812;
+
+  /* ─── Light Theme Structural Surfaces (default) ─────────── */
+  --bg-base: #fff9fb;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #fdf3f7;
+  --bg-surface-3: #fceaf1;
+  --bg-elevated: #ffffff;
+
+  --border-subtle: rgba(190, 24, 93, 0.09);
+  --border-mid: rgba(190, 24, 93, 0.16);
+
+  --text-primary: #261420;
+  --text-secondary: #5c4352;
+  --text-muted: #8e7282;
+  --text-xmuted: #b89fae;
+
+  /* ─── Main Color 1: PINK (Rose Quartz — default) ─────────── */
+  --accent-50: #fdf2f8;
+  --accent-100: #fce7f3;
+  --accent-200: #fbcfe8;
+  --accent-300: #f9a8d4;
+  --accent-400: #f472b6;
+  --accent-500: #ec4899;
+  --accent-600: #db2777;
+  --accent-700: #be185d;
+  --accent-900: #831843;
+
+  --accent-primary: #db2777;
+  --accent-primary-hover: #be185d;
+  --accent-primary-text: #ffffff;
+  --accent-soft-bg: rgba(219, 39, 119, 0.08);
+  --accent-soft-bg-hover: rgba(219, 39, 119, 0.14);
+  --accent-soft-border: rgba(219, 39, 119, 0.24);
+  --accent-soft-border-hover: rgba(219, 39, 119, 0.42);
+  --accent-glow: rgba(236, 72, 153, 0.16);
+  --accent-glow-secondary: rgba(212, 175, 55, 0.12);
+  --accent-glow-card: rgba(236, 72, 153, 0.06);
+  --accent-text: #be185d;
+  --accent-text-muted: rgba(190, 24, 93, 0.72);
+  --accent-shadow: rgba(190, 24, 93, 0.22);
+  --accent-gradient-from: #fce7f3;
+  --accent-gradient-via: #fff5f9;
+  --accent-gradient-to: #fffdf9;
+  --accent-line-bg: rgba(219, 39, 119, 0.28);
+
+  --status-bg: rgba(212, 175, 55, 0.12);
+  --status-border: rgba(212, 175, 55, 0.35);
+  --status-text: #85610f;
+  --status-dot: #d4af37;
+
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  color: var(--text-primary);
+  background: var(--bg-base);
+}
+
+/* ================================================================
+   LIGHT THEME + PINK (Rose Quartz)
+   ================================================================ */
+[data-theme="light"][data-color="pink"] {
+  --bg-base: #fff9fb;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #fdf2f7;
+  --bg-surface-3: #fce7f1;
+  --bg-elevated: #ffffff;
+  --border-subtle: rgba(190, 24, 93, 0.09);
+  --border-mid: rgba(190, 24, 93, 0.16);
+  --text-primary: #261420;
+  --text-secondary: #5c4352;
+  --text-muted: #8e7282;
+  --text-xmuted: #b89fae;
+
+  --accent-100: #fce7f3;
+  --accent-200: #fbcfe8;
+  --accent-300: #f9a8d4;
+  --accent-400: #f472b6;
+  --accent-500: #ec4899;
+  --accent-600: #db2777;
+  --accent-700: #be185d;
+
+  --accent-primary: #db2777;
+  --accent-primary-hover: #be185d;
+  --accent-soft-bg: rgba(219, 39, 119, 0.08);
+  --accent-soft-bg-hover: rgba(219, 39, 119, 0.14);
+  --accent-soft-border: rgba(219, 39, 119, 0.24);
+  --accent-soft-border-hover: rgba(219, 39, 119, 0.42);
+  --accent-glow: rgba(236, 72, 153, 0.16);
+  --accent-glow-card: rgba(236, 72, 153, 0.06);
+  --accent-text: #be185d;
+  --accent-text-muted: rgba(190, 24, 93, 0.72);
+  --accent-shadow: rgba(190, 24, 93, 0.22);
+  --accent-gradient-from: #fce7f3;
+  --accent-gradient-via: #fff5f9;
+  --accent-gradient-to: #fffdf9;
+  --accent-line-bg: rgba(219, 39, 119, 0.28);
+}
+
+/* ================================================================
+   LIGHT THEME + PURPLE (Royal Amethyst)
+   ================================================================ */
+[data-theme="light"][data-color="purple"] {
+  --bg-base: #fbf9ff;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f5f0ff;
+  --bg-surface-3: #ede4ff;
+  --bg-elevated: #ffffff;
+  --border-subtle: rgba(124, 58, 237, 0.09);
+  --border-mid: rgba(124, 58, 237, 0.17);
+  --text-primary: #1d152e;
+  --text-secondary: #514569;
+  --text-muted: #82759c;
+  --text-xmuted: #b0a4c7;
+
+  --accent-100: #f3e8ff;
+  --accent-200: #e9d5ff;
+  --accent-300: #d8b4fe;
+  --accent-400: #c084fc;
+  --accent-500: #a855f7;
+  --accent-600: #9333ea;
+  --accent-700: #7e22ce;
+
+  --accent-primary: #8b5cf6;
+  --accent-primary-hover: #7c3aed;
+  --accent-soft-bg: rgba(139, 92, 246, 0.08);
+  --accent-soft-bg-hover: rgba(139, 92, 246, 0.14);
+  --accent-soft-border: rgba(139, 92, 246, 0.25);
+  --accent-soft-border-hover: rgba(139, 92, 246, 0.44);
+  --accent-glow: rgba(147, 51, 234, 0.15);
+  --accent-glow-card: rgba(139, 92, 246, 0.06);
+  --accent-text: #7c3aed;
+  --accent-text-muted: rgba(124, 58, 237, 0.72);
+  --accent-shadow: rgba(109, 40, 217, 0.22);
+  --accent-gradient-from: #f3e8ff;
+  --accent-gradient-via: #faf5ff;
+  --accent-gradient-to: #fffdf9;
+  --accent-line-bg: rgba(124, 58, 237, 0.28);
+}
+
+/* ================================================================
+   LIGHT THEME + BLUE (Celestial Sapphire)
+   ================================================================ */
+[data-theme="light"][data-color="blue"] {
+  --bg-base: #f6faff;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #edf4ff;
+  --bg-surface-3: #e0ecff;
+  --bg-elevated: #ffffff;
+  --border-subtle: rgba(37, 99, 235, 0.09);
+  --border-mid: rgba(37, 99, 235, 0.17);
+  --text-primary: #101b33;
+  --text-secondary: #435370;
+  --text-muted: #7586a3;
+  --text-xmuted: #a8b6ce;
+
+  --accent-100: #dbeafe;
+  --accent-200: #bfdbfe;
+  --accent-300: #93c5fd;
+  --accent-400: #60a5fa;
+  --accent-500: #3b82f6;
+  --accent-600: #2563eb;
+  --accent-700: #1d4ed8;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-soft-bg: rgba(37, 99, 235, 0.08);
+  --accent-soft-bg-hover: rgba(37, 99, 235, 0.14);
+  --accent-soft-border: rgba(37, 99, 235, 0.24);
+  --accent-soft-border-hover: rgba(37, 99, 235, 0.42);
+  --accent-glow: rgba(59, 130, 246, 0.15);
+  --accent-glow-card: rgba(37, 99, 235, 0.06);
+  --accent-text: #1d4ed8;
+  --accent-text-muted: rgba(29, 78, 216, 0.72);
+  --accent-shadow: rgba(29, 78, 216, 0.22);
+  --accent-gradient-from: #dbeafe;
+  --accent-gradient-via: #eff6ff;
+  --accent-gradient-to: #fffdf9;
+  --accent-line-bg: rgba(37, 99, 235, 0.28);
+}
+
+/* ================================================================
+   OPTIONAL DARK MODE VARIANTS (Pink / Purple / Blue)
+   ================================================================ */
+[data-theme="dark"] {
+  --gold-border: rgba(229, 195, 102, 0.52);
+  --gold-border-strong: rgba(245, 226, 163, 0.90);
+  --gold-glow: rgba(212, 175, 55, 0.22);
+  --gold-soft-bg: rgba(212, 175, 55, 0.14);
+  --gold-text: #f3dc92;
+  --status-bg: rgba(212, 175, 55, 0.14);
+  --status-border: rgba(229, 195, 102, 0.35);
+  --status-text: #f6e3a8;
+  --status-dot: #e5c366;
+}
+
+[data-theme="dark"][data-color="pink"] {
+  --bg-base: #150c12;
+  --bg-surface: #1e111a;
+  --bg-surface-2: #190e16;
+  --bg-surface-3: #271622;
+  --bg-elevated: #291824;
+  --border-subtle: rgba(244, 114, 182, 0.12);
+  --border-mid: rgba(244, 114, 182, 0.22);
+  --text-primary: #fdf2f8;
+  --text-secondary: #d7b8c9;
+  --text-muted: #9b7a8c;
+  --text-xmuted: #6e5161;
+
+  --accent-primary: #ec4899;
+  --accent-primary-hover: #f472b6;
+  --accent-soft-bg: rgba(236, 72, 153, 0.12);
+  --accent-soft-bg-hover: rgba(236, 72, 153, 0.20);
+  --accent-soft-border: rgba(244, 114, 182, 0.28);
+  --accent-soft-border-hover: rgba(244, 114, 182, 0.48);
+  --accent-glow: rgba(236, 72, 153, 0.20);
+  --accent-glow-card: rgba(236, 72, 153, 0.08);
+  --accent-text: #f9a8d4;
+  --accent-text-muted: rgba(249, 168, 212, 0.78);
+  --accent-shadow: rgba(157, 23, 77, 0.40);
+  --accent-gradient-from: #3b152a;
+  --accent-gradient-via: #26101c;
+  --accent-gradient-to: #1a0b14;
+  --accent-line-bg: rgba(244, 114, 182, 0.32);
+}
+
+[data-theme="dark"][data-color="purple"] {
+  --bg-base: #100b1a;
+  --bg-surface: #181028;
+  --bg-surface-2: #140d21;
+  --bg-surface-3: #211636;
+  --bg-elevated: #24183b;
+  --border-subtle: rgba(192, 132, 252, 0.12);
+  --border-mid: rgba(192, 132, 252, 0.22);
+  --text-primary: #faf5ff;
+  --text-secondary: #cabee3;
+  --text-muted: #8b7da8;
+  --text-xmuted: #5d5178;
+
+  --accent-primary: #a855f7;
+  --accent-primary-hover: #c084fc;
+  --accent-soft-bg: rgba(168, 85, 247, 0.12);
+  --accent-soft-bg-hover: rgba(168, 85, 247, 0.20);
+  --accent-soft-border: rgba(192, 132, 252, 0.28);
+  --accent-soft-border-hover: rgba(192, 132, 252, 0.48);
+  --accent-glow: rgba(168, 85, 247, 0.20);
+  --accent-glow-card: rgba(168, 85, 247, 0.08);
+  --accent-text: #d8b4fe;
+  --accent-text-muted: rgba(216, 180, 254, 0.78);
+  --accent-shadow: rgba(88, 28, 135, 0.42);
+  --accent-gradient-from: #2f1750;
+  --accent-gradient-via: #1f1035;
+  --accent-gradient-to: #140b22;
+  --accent-line-bg: rgba(192, 132, 252, 0.32);
+}
+
+[data-theme="dark"][data-color="blue"] {
+  --bg-base: #09101f;
+  --bg-surface: #0f182e;
+  --bg-surface-2: #0c1426;
+  --bg-surface-3: #14213d;
+  --bg-elevated: #172545;
+  --border-subtle: rgba(96, 165, 250, 0.12);
+  --border-mid: rgba(96, 165, 250, 0.22);
+  --text-primary: #eff6ff;
+  --text-secondary: #b7c8e6;
+  --text-muted: #788cb0;
+  --text-xmuted: #4b5d80;
+
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #60a5fa;
+  --accent-soft-bg: rgba(59, 130, 246, 0.12);
+  --accent-soft-bg-hover: rgba(59, 130, 246, 0.20);
+  --accent-soft-border: rgba(96, 165, 250, 0.28);
+  --accent-soft-border-hover: rgba(96, 165, 250, 0.48);
+  --accent-glow: rgba(59, 130, 246, 0.20);
+  --accent-glow-card: rgba(59, 130, 246, 0.08);
+  --accent-text: #93c5fd;
+  --accent-text-muted: rgba(147, 197, 253, 0.78);
+  --accent-shadow: rgba(30, 58, 138, 0.42);
+  --accent-gradient-from: #152b54;
+  --accent-gradient-via: #101f3d;
+  --accent-gradient-to: #0a1428;
+  --accent-line-bg: rgba(96, 165, 250, 0.32);
+}
+
+/* ================================================================
+   LUXURY GOLD-BORDERED ITEM CARDS & UTILITIES
+   ================================================================ */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.gold-card-frame {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box,
+    linear-gradient(135deg, #f6e3a8 0%, #d4af37 30%, #fff0bd 55%, #b58c21 82%, #e9c96f 100%) border-box;
+  box-shadow:
+    0 10px 30px -12px rgba(24, 15, 28, 0.08),
+    0 0 0 1px rgba(212, 175, 55, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+[data-theme="dark"] .gold-card-frame {
+  box-shadow:
+    0 12px 32px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(212, 175, 55, 0.18),
+    inset 0 1px 0 rgba(255, 236, 179, 0.10);
+}
+
+.gold-card-frame:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 22px 44px -14px var(--gold-glow),
+    0 12px 28px -14px var(--accent-shadow),
+    0 0 0 1px rgba(212, 175, 55, 0.42);
+}
+
+.gold-hairline {
+  border: 1px solid var(--gold-border);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #b58c21 0%, #d4af37 45%, #8f6b12 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="dark"] .gold-text-gradient {
+  background: linear-gradient(135deg, #f6e3a8 0%, #d4af37 55%, #e5c366 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.group:hover .gold-shimmer {
+  animation: shimmerSweep 1.15s ease forwards;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* ================================================================
+   GLOBAL RESETS
+   ================================================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: #ffffff;
+  background: var(--accent-primary);
+}

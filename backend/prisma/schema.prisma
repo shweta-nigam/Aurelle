@@ -1,0 +1,219 @@
+// Aurelle Jewellery E-Commerce Prisma Schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CustomerTier {
+  MEMBER
+  ATELIER_VIP
+  ADMIN
+}
+
+enum JewelleryCategory {
+  RINGS
+  NECKLACES
+  EARRINGS
+  BRACELETS
+  BRIDAL
+}
+
+enum JewelleryMetal {
+  ROSE_GOLD_18K
+  YELLOW_GOLD_18K
+  HERITAGE_GOLD_22K
+  PLATINUM
+}
+
+enum JewelleryOrderStatus {
+  PENDING
+  CONFIRMED
+  IN_CRAFTING
+  INSURED_SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum ConsultationStatus {
+  REQUESTED
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id            String       @id
+  name          String
+  email         String
+  emailVerified Boolean      @default(false)
+  image         String?
+  tier          CustomerTier @default(MEMBER)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  sessions      Session[]
+  accounts      Account[]
+  orders        JewelleryOrder[]
+  wishlistItems WishlistItem[]
+  consultations BespokeConsultation[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model JewelleryItem {
+  id             String            @id @default(cuid())
+  slug           String            @unique
+  name           String
+  collection     String
+  category       JewelleryCategory
+  primaryMetal   JewelleryMetal
+  gemstone       String
+  caratWeight    String
+  priceCents     Int
+  compareAtCents Int?
+  rating         Float             @default(4.9)
+  reviewCount    Int               @default(0)
+  badge          String?
+  description    String
+  craftNote      String
+  inStock        Boolean           @default(true)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  orderItems     JewelleryOrderItem[]
+  wishlistItems  WishlistItem[]
+
+  @@index([category])
+  @@map("jewellery_item")
+}
+
+model WishlistItem {
+  id              String        @id @default(cuid())
+  userId          String
+  jewelleryItemId String
+  createdAt       DateTime      @default(now())
+
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jewelleryItem   JewelleryItem @relation(fields: [jewelleryItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jewelleryItemId])
+  @@map("wishlist_item")
+}
+
+model JewelleryOrder {
+  id            String               @id @default(cuid())
+  orderNumber   String               @unique
+  userId        String?
+  customerName  String
+  customerEmail String
+  giftWrap      Boolean              @default(true)
+  promoCode     String?
+  subtotalCents Int
+  discountCents Int                  @default(0)
+  totalCents    Int
+  status        JewelleryOrderStatus @default(PENDING)
+  paymentStatus PaymentStatus        @default(PENDING)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  user          User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items         JewelleryOrderItem[]
+
+  @@index([customerEmail])
+  @@map("jewellery_order")
+}
+
+model JewelleryOrderItem {
+  id              String         @id @default(cuid())
+  orderId         String
+  jewelleryItemId String
+  title           String
+  selectedMetal   String
+  selectedSize    String
+  engraving       String?
+  quantity        Int
+  unitPriceCents  Int
+
+  order           JewelleryOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  jewelleryItem   JewelleryItem  @relation(fields: [jewelleryItemId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@map("jewellery_order_item")
+}
+
+model BespokeConsultation {
+  id        String             @id @default(cuid())
+  userId    String?
+  name      String
+  email     String
+  interest  String
+  notes     String?
+  status    ConsultationStatus @default(REQUESTED)
+  createdAt DateTime           @default(now())
+
+  user      User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([email])
+  @@map("bespoke_consultation")
+}

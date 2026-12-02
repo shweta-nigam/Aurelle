@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="goldRing" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7e6ad" />
+      <stop offset="45%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#a87c19" />
+    </linearGradient>
+    <linearGradient id="gemFill" x1="20" y1="14" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbcfe8" />
+      <stop offset="50%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#9333ea" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="#fff9fb" stroke="url(#goldRing)" stroke-width="3" />
+  <polygon points="32,12 48,25 32,52 16,25" fill="url(#gemFill)" stroke="url(#goldRing)" stroke-width="2.2" stroke-linejoin="round" />
+  <polyline points="16,25 48,25" stroke="#fff7ed" stroke-width="1.5" opacity="0.85" />
+  <polyline points="24,18.5 32,25 40,18.5" fill="none" stroke="#fff7ed" stroke-width="1.3" opacity="0.85" />
+  <line x1="32" y1="12" x2="32" y2="52" stroke="#fff7ed" stroke-width="1.2" opacity="0.65" />
+</svg>
