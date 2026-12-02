@@ -61,4 +61,19 @@ export interface CartItem {
   quantity: number;
 }
 
-export type SortOption = "featured" | "price-asc" | "price-desc" | "rating-desc";
+export type SortOption =
+  | "featured"
+  | "price-asc"
+  | "price-desc"
+  | "rating-desc"
+  | "popular"
+  | "carat-desc"
+  | "material-purity"
+  | "name-asc";
+
+export type PageRoute =
+  | "/"
+  | "/collections"
+  | "/boutique"
+  | "/atelier"
+  | "/bespoke";

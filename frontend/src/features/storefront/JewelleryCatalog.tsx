@@ -20,7 +20,7 @@ const METAL_FILTERS: ("All" | MetalFinish)[] = [
   "Platinum",
 ];
 
-export default function JewelleryCatalog() {
+export default function JewelleryCatalog({ previewLimit }: { previewLimit?: number }) {
   const {
     catalog,
     activeCategory,
@@ -31,6 +31,7 @@ export default function JewelleryCatalog() {
     setSearchQuery,
     sortBy,
     setSortBy,
+    navigateTo,
   } = useStore();
 
   const filteredItems = useMemo(() => {
@@ -103,8 +104,8 @@ export default function JewelleryCatalog() {
               }}
             >
               <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              <option value="price-asc">Price: Low to High (₹)</option>
+              <option value="price-desc">Price: High to Low (₹)</option>
               <option value="rating-desc">Highest Rated</option>
             </select>
           </div>
@@ -192,11 +193,32 @@ export default function JewelleryCatalog() {
             </button>
           </div>
         ) : (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredItems.map((item) => (
-              <JewelleryCard key={item.id} item={item} />
-            ))}
-          </div>
+          <>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {(previewLimit ? filteredItems.slice(0, previewLimit) : filteredItems).map((item) => (
+                <JewelleryCard key={item.id} item={item} />
+              ))}
+            </div>
+            {previewLimit && filteredItems.length > previewLimit && (
+              <div className="mt-10 text-center">
+                <a
+                  href="/collections"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/collections");
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold text-white transition hover:-translate-y-0.5"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover))",
+                    boxShadow: "0 10px 24px var(--accent-shadow)",
+                  }}
+                >
+                  Explore All {catalog.length} Pieces &amp; Advanced Sorting →
+                </a>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

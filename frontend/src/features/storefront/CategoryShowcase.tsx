@@ -47,11 +47,10 @@ const CATEGORIES: {
 ];
 
 export default function CategoryShowcase() {
-  const { activeCategory, setActiveCategory, catalog } = useStore();
+  const { activeCategory, catalog, navigateTo } = useStore();
 
   const handleSelect = (category: Exclude<JewelleryCategory, "All">) => {
-    setActiveCategory(category);
-    document.getElementById("boutique")?.scrollIntoView({ behavior: "smooth" });
+    navigateTo("/collections", { category });
   };
 
   return (

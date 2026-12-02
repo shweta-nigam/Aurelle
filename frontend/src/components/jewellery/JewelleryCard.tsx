@@ -1,5 +1,6 @@
 import { useStore } from "../../hooks/useStore";
 import type { JewelleryItem } from "../../types/jewellery";
+import { formatINR } from "../../utils/currency";
 import JewelleryArtwork from "./JewelleryArtwork";
 
 interface JewelleryCardProps {
@@ -140,11 +141,11 @@ export default function JewelleryCard({ item }: JewelleryCardProps) {
           <div className="flex items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-2">
               <span className="font-display text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
-                ${item.price.toLocaleString()}
+                {formatINR(item.price)}
               </span>
               {item.compareAtPrice && (
                 <span className="text-xs line-through" style={{ color: "var(--text-muted)" }}>
-                  ${item.compareAtPrice.toLocaleString()}
+                  {formatINR(item.compareAtPrice)}
                 </span>
               )}
             </div>

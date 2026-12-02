@@ -35,6 +35,16 @@ export function listJewelleryItems(query: JewelleryQuery): JewelleryRecord[] {
     items.sort((a, b) => b.price - a.price);
   } else if (query.sort === "rating-desc") {
     items.sort((a, b) => b.rating - a.rating);
+  } else if (query.sort === "popular") {
+    items.sort((a, b) => b.reviewCount - a.reviewCount);
+  } else if (query.sort === "carat-desc") {
+    const parseCarat = (val: string) => parseFloat(val) || 0;
+    items.sort((a, b) => parseCarat(b.caratWeight) - parseCarat(a.caratWeight));
+  } else if (query.sort === "name-asc") {
+    items.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (query.sort === "material-purity") {
+    const order = ["Platinum", "22K Heritage Gold", "18K Yellow Gold", "18K Rose Gold"];
+    items.sort((a, b) => order.indexOf(a.metal) - order.indexOf(b.metal));
   }
 
   return items;

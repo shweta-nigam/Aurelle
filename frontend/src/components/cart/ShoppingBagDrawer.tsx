@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { useStore } from "../../hooks/useStore";
+import { formatINR } from "../../utils/currency";
 import JewelleryArtwork from "../jewellery/JewelleryArtwork";
 
 export default function ShoppingBagDrawer() {
   const {
+    navigateTo,
     cart,
     isBagOpen,
     setIsBagOpen,
@@ -172,12 +174,16 @@ export default function ShoppingBagDrawer() {
                 Discover radiant 18K gold rings, Akoya pearl collars, and sapphire drops curated in our boutique.
               </p>
               <a
-                href="#boutique"
-                onClick={() => setIsBagOpen(false)}
+                href="/collections"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsBagOpen(false);
+                  navigateTo("/collections");
+                }}
                 className="mt-5 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
                 style={{ background: "var(--accent-primary)" }}
               >
-                Browse Boutique
+                Explore Collections
               </a>
             </div>
           ) : (
@@ -245,7 +251,7 @@ export default function ShoppingBagDrawer() {
                         </button>
                       </div>
                       <span className="font-display text-lg font-bold" style={{ color: "var(--text-primary)" }}>
-                        ${(entry.item.price * entry.quantity).toLocaleString()}
+                        {formatINR(entry.item.price * entry.quantity)}
                       </span>
                     </div>
                   </div>
@@ -333,7 +339,7 @@ export default function ShoppingBagDrawer() {
                     className="w-full rounded-xl py-2.5 text-xs font-semibold text-white cursor-pointer"
                     style={{ background: "var(--accent-primary)" }}
                   >
-                    Confirm Order (${totalAmount.toLocaleString()})
+                    Confirm Order ({formatINR(totalAmount)})
                   </button>
                 </form>
               )}
@@ -352,12 +358,12 @@ export default function ShoppingBagDrawer() {
           >
             <div className="flex justify-between text-xs" style={{ color: "var(--text-secondary)" }}>
               <span>Subtotal</span>
-              <span>${subtotal.toLocaleString()}</span>
+              <span>{formatINR(subtotal)}</span>
             </div>
             {discountAmount > 0 && (
               <div className="flex justify-between text-xs font-semibold" style={{ color: "var(--accent-text)" }}>
                 <span>Privilege ({promoCode})</span>
-                <span>−${discountAmount.toLocaleString()}</span>
+                <span>−{formatINR(discountAmount)}</span>
               </div>
             )}
             <div className="flex justify-between text-xs" style={{ color: "var(--text-secondary)" }}>
@@ -372,7 +378,7 @@ export default function ShoppingBagDrawer() {
                 Total
               </span>
               <span className="font-display text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
-                ${totalAmount.toLocaleString()}
+                {formatINR(totalAmount)}
               </span>
             </div>
 

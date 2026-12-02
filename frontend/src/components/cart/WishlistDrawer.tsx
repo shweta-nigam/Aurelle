@@ -1,4 +1,5 @@
 import { useStore } from "../../hooks/useStore";
+import { formatINR } from "../../utils/currency";
 import JewelleryArtwork from "../jewellery/JewelleryArtwork";
 
 export default function WishlistDrawer() {
@@ -98,7 +99,7 @@ export default function WishlistDrawer() {
                   </p>
                   <div className="mt-3 flex items-center justify-between">
                     <span className="font-display text-lg font-bold" style={{ color: "var(--text-primary)" }}>
-                      ${item.price.toLocaleString()}
+                      {formatINR(item.price)}
                     </span>
                     <button
                       type="button"

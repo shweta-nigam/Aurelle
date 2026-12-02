@@ -1,7 +1,11 @@
+import { useStore } from "../hooks/useStore";
+
 export default function NotFoundPage() {
+  const { navigateTo } = useStore();
+
   return (
     <div
-      className="flex min-h-screen flex-col items-center justify-center px-5 text-center"
+      className="flex min-h-[70vh] flex-col items-center justify-center px-5 py-16 text-center"
       style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}
     >
       <div className="gold-card-frame max-w-md rounded-3xl p-10">
@@ -14,6 +18,10 @@ export default function NotFoundPage() {
         </p>
         <a
           href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateTo("/");
+          }}
           className="mt-6 inline-block rounded-full px-6 py-3 text-xs font-semibold text-white"
           style={{ background: "var(--accent-primary)" }}
         >

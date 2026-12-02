@@ -2,18 +2,22 @@ import { useState } from "react";
 import { THEME_COLOR_META, THEME_COLOR_ORDER } from "../../context/themeStore";
 import { useStore } from "../../hooks/useStore";
 import { useTheme } from "../../hooks/useTheme";
+import type { PageRoute } from "../../types/jewellery";
 
-const navLinks = [
-  { label: "Collections", href: "#collections" },
-  { label: "Boutique", href: "#boutique" },
-  { label: "Atelier", href: "#atelier" },
-  { label: "Bespoke", href: "#bespoke" },
+const navLinks: { label: string; route: PageRoute }[] = [
+  { label: "Home", route: "/" },
+  { label: "Collections", route: "/collections" },
+  { label: "Boutique", route: "/boutique" },
+  { label: "Atelier", route: "/atelier" },
+  { label: "Bespoke", route: "/bespoke" },
 ];
 
 export default function StoreNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, themeColor, toggleTheme, setThemeColor, cycleThemeColor } = useTheme();
   const {
+    currentRoute,
+    navigateTo,
     cartCount,
     wishlistIds,
     setIsBagOpen,
@@ -47,7 +51,15 @@ export default function StoreNavbar() {
 
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
         {/* Brand Logo */}
-        <a href="#" className="flex items-center gap-3" aria-label="Aurelle Jewellery home">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateTo("/");
+          }}
+          className="flex items-center gap-3"
+          aria-label="Aurelle Jewellery home"
+        >
           <div
             className="flex h-10 w-10 items-center justify-center rounded-xl transition-transform hover:scale-105"
             style={{
@@ -92,17 +104,35 @@ export default function StoreNavbar() {
         </a>
 
         {/* Desktop Nav Links */}
-        <div className="hidden items-center gap-7 lg:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium transition hover:opacity-80"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="hidden items-center gap-6 lg:flex">
+          {navLinks.map((link) => {
+            const isActive = currentRoute === link.route;
+            return (
+              <a
+                key={link.route}
+                href={link.route}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo(link.route);
+                }}
+                aria-current={isActive ? "page" : undefined}
+                className="relative py-1 text-sm font-medium transition hover:opacity-85"
+                style={{
+                  color: isActive ? "var(--accent-text)" : "var(--text-secondary)",
+                }}
+              >
+                {link.label}
+                {isActive && (
+                  <span
+                    className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full"
+                    style={{
+                      background: "linear-gradient(90deg, var(--accent-primary), var(--gold-400))",
+                    }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </div>
 
         {/* Right Controls */}
@@ -114,8 +144,8 @@ export default function StoreNavbar() {
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
-                if (e.target.value.trim().length > 0) {
-                  document.getElementById("boutique")?.scrollIntoView({ behavior: "smooth" });
+                if (e.target.value.trim().length > 0 && currentRoute !== "/collections") {
+                  navigateTo("/collections");
                 }
               }}
               placeholder="Search rings, pearls..."
@@ -294,18 +324,29 @@ export default function StoreNavbar() {
           }}
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-4">
-            <div className="flex flex-wrap gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-sm font-medium"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {link.label}
-                </a>
-              ))}
+            <div className="flex flex-wrap gap-3">
+              {navLinks.map((link) => {
+                const isActive = currentRoute === link.route;
+                return (
+                  <a
+                    key={link.route}
+                    href={link.route}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo(link.route);
+                      setMenuOpen(false);
+                    }}
+                    className="rounded-full px-3.5 py-1.5 text-sm font-medium transition"
+                    style={{
+                      background: isActive ? "var(--accent-soft-bg)" : "transparent",
+                      color: isActive ? "var(--accent-text)" : "var(--text-secondary)",
+                      border: isActive ? "1px solid var(--gold-border)" : "1px solid transparent",
+                    }}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </div>
 
             {/* Mobile 3-color theme switcher */}

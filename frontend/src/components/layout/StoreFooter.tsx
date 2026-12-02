@@ -11,7 +11,7 @@ const categoryLinks: { label: string; category: JewelleryCategory }[] = [
 ];
 
 export default function StoreFooter() {
-  const { setActiveCategory, showToast } = useStore();
+  const { navigateTo, showToast } = useStore();
   const [email, setEmail] = useState("");
 
   const handleSubscribe = (e: FormEvent) => {
@@ -31,7 +31,14 @@ export default function StoreFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
         {/* Brand column */}
         <div>
-          <a href="#" className="inline-flex items-center gap-3">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo("/");
+            }}
+            className="inline-flex items-center gap-3"
+          >
             <div
               className="flex h-9 w-9 items-center justify-center rounded-xl"
               style={{
@@ -65,8 +72,11 @@ export default function StoreFooter() {
             {categoryLinks.map((entry) => (
               <li key={entry.category}>
                 <a
-                  href="#boutique"
-                  onClick={() => setActiveCategory(entry.category)}
+                  href={`/collections?category=${encodeURIComponent(entry.category)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo("/collections", { category: entry.category });
+                  }}
                   className="transition hover:underline"
                   style={{ color: "var(--text-secondary)" }}
                 >
@@ -80,13 +90,57 @@ export default function StoreFooter() {
         {/* Client Care */}
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--accent-text)" }}>
-            Client Concierge
+            Maison Pages
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm" style={{ color: "var(--text-secondary)" }}>
-            <li>GIA &amp; IGI Certified Gemstones</li>
-            <li>Complimentary Resizing &amp; Polishing</li>
-            <li>Insured Worldwide Courier</li>
-            <li>concierge@aurellejewellery.com</li>
+            <li>
+              <a
+                href="/collections"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo("/collections");
+                }}
+                className="transition hover:underline"
+              >
+                All Jewellery Collections
+              </a>
+            </li>
+            <li>
+              <a
+                href="/boutique"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo("/boutique");
+                }}
+                className="transition hover:underline"
+              >
+                Curated Boutique Edits
+              </a>
+            </li>
+            <li>
+              <a
+                href="/atelier"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo("/atelier");
+                }}
+                className="transition hover:underline"
+              >
+                Craftsmanship &amp; Hallmarks
+              </a>
+            </li>
+            <li>
+              <a
+                href="/bespoke"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo("/bespoke");
+                }}
+                className="transition hover:underline"
+              >
+                Private Bespoke Salon
+              </a>
+            </li>
           </ul>
         </div>
 

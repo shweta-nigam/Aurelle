@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useStore } from "../../hooks/useStore";
 
 export default function BespokeConsultationCTA() {
-  const { showToast } = useStore();
+  const { showToast, navigateTo } = useStore();
   const [openForm, setOpenForm] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -68,7 +68,11 @@ export default function BespokeConsultationCTA() {
               {openForm ? "Close Form" : "Book Private Styling ✦"}
             </button>
             <a
-              href="#boutique"
+              href="/collections"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("/collections");
+              }}
               className="rounded-full px-6 py-3.5 text-sm font-semibold transition"
               style={{
                 border: "1.5px solid var(--gold-border-strong)",
@@ -76,7 +80,7 @@ export default function BespokeConsultationCTA() {
                 color: "var(--gold-text)",
               }}
             >
-              Explore Ready-to-Ship
+              Explore Collections
             </a>
           </div>
         </div>

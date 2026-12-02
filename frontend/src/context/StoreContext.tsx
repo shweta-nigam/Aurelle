@@ -5,12 +5,33 @@ import type {
   JewelleryCategory,
   JewelleryItem,
   MetalFinish,
+  PageRoute,
   SortOption,
 } from "../types/jewellery";
 import { StoreContext } from "./storeContextDef";
 
 const CART_STORAGE_KEY = "aurelle-shopping-bag";
 const WISHLIST_STORAGE_KEY = "aurelle-wishlist";
+const VALID_ROUTES: PageRoute[] = ["/", "/collections", "/boutique", "/atelier", "/bespoke"];
+
+function parseRouteFromLocation(): PageRoute | "not-found" {
+  if (typeof window === "undefined") return "/";
+  const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (VALID_ROUTES.includes(normalized as PageRoute)) {
+    return normalized as PageRoute;
+  }
+  return "not-found";
+}
+
+function readInitialCategory(): JewelleryCategory {
+  if (typeof window === "undefined") return "All";
+  const cat = new URLSearchParams(window.location.search).get("category");
+  const valid: JewelleryCategory[] = ["All", "Rings", "Necklaces", "Earrings", "Bracelets", "Bridal"];
+  if (cat && valid.includes(cat as JewelleryCategory)) {
+    return cat as JewelleryCategory;
+  }
+  return "All";
+}
 
 function readInitialCart(): CartItem[] {
   try {
@@ -39,10 +60,11 @@ function readInitialWishlist(): string[] {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const [currentRoute, setCurrentRoute] = useState<PageRoute | "not-found">(parseRouteFromLocation);
   const [catalog, setCatalog] = useState<JewelleryItem[]>(JEWELLERY_CATALOG);
   const [cart, setCart] = useState<CartItem[]>(readInitialCart);
   const [wishlistIds, setWishlistIds] = useState<string[]>(readInitialWishlist);
-  const [activeCategory, setActiveCategory] = useState<JewelleryCategory>("All");
+  const [activeCategory, setActiveCategory] = useState<JewelleryCategory>(readInitialCategory);
   const [activeMetal, setActiveMetal] = useState<"All" | MetalFinish>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
@@ -53,6 +75,34 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [promoCode, setPromoCode] = useState("");
   const [giftWrap, setGiftWrap] = useState(true);
   const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentRoute(parseRouteFromLocation());
+      setActiveCategory(readInitialCategory());
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const navigateTo = useCallback(
+    (route: PageRoute, options?: { category?: JewelleryCategory }) => {
+      if (options?.category) {
+        setActiveCategory(options.category);
+      }
+      const query =
+        route === "/collections" && options?.category && options.category !== "All"
+          ? `?category=${encodeURIComponent(options.category)}`
+          : "";
+      const nextUrl = `${route}${query}`;
+      if (window.location.pathname + window.location.search !== nextUrl) {
+        window.history.pushState({}, "", nextUrl);
+      }
+      setCurrentRoute(route);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    []
+  );
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -205,6 +255,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   return (
     <StoreContext.Provider
       value={{
+        currentRoute,
+        navigateTo,
         catalog,
         cart,
         wishlistIds,

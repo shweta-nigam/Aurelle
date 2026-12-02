@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useStore } from "../../hooks/useStore";
 import type { JewelleryItem, MetalFinish } from "../../types/jewellery";
+import { formatINR } from "../../utils/currency";
 import JewelleryArtwork from "./JewelleryArtwork";
 
 function QuickViewContent({
@@ -89,11 +90,11 @@ function QuickViewContent({
           </h2>
           <div className="mt-2 flex items-baseline gap-3">
             <span className="font-display text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
-              ${item.price.toLocaleString()}
+              {formatINR(item.price)}
             </span>
             {item.compareAtPrice && (
               <span className="text-sm line-through" style={{ color: "var(--text-muted)" }}>
-                ${item.compareAtPrice.toLocaleString()}
+                {formatINR(item.compareAtPrice)}
               </span>
             )}
             <span className="ml-auto text-xs font-semibold" style={{ color: "var(--gold-text)" }}>
@@ -194,7 +195,7 @@ function QuickViewContent({
               boxShadow: "0 8px 22px var(--accent-shadow)",
             }}
           >
-            Add to Bag — ${item.price.toLocaleString()}
+            Add to Bag — {formatINR(item.price)}
           </button>
           <button
             type="button"

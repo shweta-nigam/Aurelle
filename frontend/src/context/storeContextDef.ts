@@ -4,10 +4,13 @@ import type {
   JewelleryCategory,
   JewelleryItem,
   MetalFinish,
+  PageRoute,
   SortOption,
 } from "../types/jewellery";
 
 export interface StoreContextValue {
+  currentRoute: PageRoute | "not-found";
+  navigateTo: (route: PageRoute, options?: { category?: JewelleryCategory }) => void;
   catalog: JewelleryItem[];
   cart: CartItem[];
   wishlistIds: string[];

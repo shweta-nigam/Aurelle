@@ -1,11 +1,12 @@
 import { THEME_COLOR_META, THEME_COLOR_ORDER } from "../../context/themeStore";
 import { useStore } from "../../hooks/useStore";
 import { useTheme } from "../../hooks/useTheme";
+import { formatINR } from "../../utils/currency";
 import JewelleryArtwork from "../../components/jewellery/JewelleryArtwork";
 
 export default function LuxuryHero() {
   const { themeColor, setThemeColor } = useTheme();
-  const { catalog, addToCart, setQuickViewItem } = useStore();
+  const { catalog, addToCart, setQuickViewItem, navigateTo } = useStore();
 
   // Spotlight a signature piece aligned with the active theme color
   const spotlightId =
@@ -73,17 +74,25 @@ export default function LuxuryHero() {
           {/* Primary CTAs */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
-              href="#boutique"
+              href="/collections"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("/collections");
+              }}
               className="inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5"
               style={{
                 background: "linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover))",
                 boxShadow: "0 12px 28px var(--accent-shadow)",
               }}
             >
-              Shop the Boutique <span>→</span>
+              Explore Collections <span>→</span>
             </a>
             <a
-              href="#bespoke"
+              href="/bespoke"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("/bespoke");
+              }}
               className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5"
               style={{
                 border: "1.5px solid var(--gold-border-strong)",
@@ -223,7 +232,7 @@ export default function LuxuryHero() {
                   </p>
                 </div>
                 <span className="font-display text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
-                  ${spotlight.price.toLocaleString()}
+                  {formatINR(spotlight.price)}
                 </span>
               </div>
 
